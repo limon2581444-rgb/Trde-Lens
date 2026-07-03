@@ -126,28 +126,52 @@ export default function App() {
       <BackgroundHearts />
 
       {/* Floating utility bar for music control (elegant and unobtrusive) */}
-      <div className="absolute top-4 right-4 z-50 flex items-center gap-3">
-        {/* Elegant "Trad Lens" brand badge */}
-        <div className="flex items-center gap-1.5 py-2 px-3.5 bg-pink-500/15 backdrop-blur-md border border-pink-500/30 text-pink-300 rounded-full text-[11px] font-black tracking-wider uppercase font-sans shadow-[0_0_15px_rgba(236,72,153,0.15)] select-none">
-          <span className="w-1.5 h-1.5 rounded-full bg-pink-500 animate-pulse"></span>
-          <span>Trad Lens 📸</span>
+      <div className="absolute top-4 right-4 z-50 flex flex-col items-end gap-3 max-w-[200px] sm:max-w-[240px]">
+        {/* Top row with Trad Lens and Music Button */}
+        <div className="flex items-center gap-2 flex-wrap justify-end">
+          {/* Elegant "Trad Lens" brand badge */}
+          <div className="flex items-center gap-1.5 py-1.5 px-3 bg-pink-500/15 backdrop-blur-md border border-pink-500/30 text-pink-300 rounded-full text-[10px] sm:text-[11px] font-black tracking-wider uppercase font-sans shadow-[0_0_15px_rgba(236,72,153,0.15)] select-none">
+            <span className="w-1.5 h-1.5 rounded-full bg-pink-500 animate-pulse"></span>
+            <span>Trad Lens 📸</span>
+          </div>
+          <button
+            onClick={toggleMusic}
+            className="flex items-center gap-1.5 py-1.5 px-3 bg-black/40 hover:bg-black/60 active:scale-95 backdrop-blur-md rounded-full text-white border border-white/15 transition-all text-[10px] sm:text-xs font-semibold cursor-pointer"
+          >
+            {isMusicPlaying ? (
+              <>
+                <Volume2 className="w-3.5 h-3.5 text-pink-400 animate-pulse" />
+              </>
+            ) : (
+              <>
+                <VolumeX className="w-3.5 h-3.5 text-gray-400" />
+              </>
+            )}
+          </button>
         </div>
-        <button
-          onClick={toggleMusic}
-          className="flex items-center gap-2 py-2 px-3.5 bg-black/40 hover:bg-black/60 active:scale-95 backdrop-blur-md rounded-full text-white border border-white/15 transition-all text-xs font-semibold cursor-pointer"
+
+        {/* Proposing graphic directly below Trad Lens */}
+        <motion.div
+          initial={{ opacity: 0, y: 15, scale: 0.9 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ delay: 0.5, type: 'spring' }}
+          className="relative group overflow-hidden rounded-2xl border border-pink-500/30 bg-zinc-950/80 p-1 shadow-[0_0_15px_rgba(236,72,153,0.2)] backdrop-blur-md w-28 sm:w-36"
         >
-          {isMusicPlaying ? (
-            <>
-              <Volume2 className="w-4 h-4 text-pink-400 animate-pulse" />
-              <span>মিউজিক বন্ধ করুন 🎵</span>
-            </>
-          ) : (
-            <>
-              <VolumeX className="w-4 h-4 text-gray-400" />
-              <span>মিউজিক চালান 🎵</span>
-            </>
-          )}
-        </button>
+          <div className="relative aspect-square w-full overflow-hidden rounded-xl">
+            <img 
+              src="/src/assets/images/proposal_illustration_1783039114178.jpg" 
+              alt="Boy proposing to a girl on his knees" 
+              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              referrerPolicy="no-referrer"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-pink-950/40 via-transparent to-transparent opacity-80" />
+          </div>
+          <div className="mt-1 text-center pb-0.5">
+            <p className="text-[8px] sm:text-[9px] font-black tracking-widest text-pink-300 uppercase font-sans animate-pulse">
+              Forever Yours 💖
+            </p>
+          </div>
+        </motion.div>
       </div>
 
       {/* Main container wrapper */}
