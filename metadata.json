@@ -1,0 +1,6 @@
+{
+  "name": "Do You Really Love",
+  "description": "An interactive, high-fidelity love confession game with a dodging No button, glossy customized buttons, and interactive heart celebration explosions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

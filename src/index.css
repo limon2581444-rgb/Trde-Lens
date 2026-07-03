@@ -1,0 +1,80 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;950&family=Space+Grotesk:wght@500;700;800&family=Hind+Siliguri:wght@500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Hind Siliguri", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+}
+
+/* Custom Text Stroke & Drop Shadows */
+.text-stroke-bengali {
+  -webkit-text-stroke: 1.5px #24050d;
+  text-shadow: 
+    0 4px 10px rgba(0, 0, 0, 0.5), 
+    0 0 15px rgba(255, 75, 114, 0.4);
+}
+
+.text-stroke-subtitle {
+  -webkit-text-stroke: 0.5px rgba(24, 5, 13, 0.6);
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
+}
+
+/* Glossy Green Capsule Button */
+.glossy-green-btn {
+  background: linear-gradient(180deg, #44d78b 0%, #21a260 100%);
+  border: 5px solid #fffad9;
+  box-shadow: 
+    0 12px 28px rgba(16, 81, 57, 0.5), 
+    inset 0 4px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -4px 0 rgba(0, 0, 0, 0.15);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.glossy-green-btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 52%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.38) 0%, rgba(255, 255, 255, 0) 100%);
+  border-bottom: 1.5px solid rgba(255, 255, 255, 0.15);
+  pointer-events: none;
+}
+
+/* Glossy Red/Pink Capsule Button */
+.glossy-red-btn {
+  background: linear-gradient(180deg, #f05a6e 0%, #c83141 100%);
+  border: 5px solid #fffad9;
+  box-shadow: 
+    0 12px 28px rgba(109, 19, 26, 0.5), 
+    inset 0 4px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -4px 0 rgba(0, 0, 0, 0.15);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.glossy-red-btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 52%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.38) 0%, rgba(255, 255, 255, 0) 100%);
+  border-bottom: 1.5px solid rgba(255, 255, 255, 0.15);
+  pointer-events: none;
+}
+
+/* Floating custom decorations */
+@keyframes heartPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+.animate-pulse-heart {
+  animation: heartPulse 1.5s infinite ease-in-out;
+}
